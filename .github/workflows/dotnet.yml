@@ -1,5 +1,5 @@
 
-name: .NET CI
+name: TRPO-Lab3 CI
 
 on:
   push:
@@ -8,32 +8,32 @@ on:
     branches: [ "main" ]
 
 jobs:
-  build-test-publish:
+  build-and-test:
     runs-on: ubuntu-latest
 
     steps:
-      - name: Checkout
+      - name: Получение исходного кода
         uses: actions/checkout@v4
 
-      - name: Setup .NET
+      - name: Установка .NET
         uses: actions/setup-dotnet@v4
         with:
           dotnet-version: '8.0.x'
 
-      - name: Restore
+      - name: Восстановление зависимостей
         run: dotnet restore
 
-      - name: Build
+      - name: Сборка решения
         run: dotnet build --configuration Release --no-restore
 
-      - name: Test
-        run: dotnet test --configuration Release --no-build
+      - name: Запуск NUnit тестов
+        run: dotnet test TRPO-Lab3.Tests/TRPO-Lab3.Tests.csproj --configuration Release --no-build
 
-      - name: Publish console app
-        run: dotnet publish TRPO-Lab3.ConsoleApp/TRPO-Lab3.ConsoleApp.csproj -c Release -o ./publish
+      - name: Публикация приложения
+        run: dotnet publish TRPO-Lab3.ConsoleApp/TRPO-Lab3.ConsoleApp.csproj --configuration Release --no-restore --output ./publish
 
-      - name: Upload published application
+      - name: Сохранение опубликованного приложения
         uses: actions/upload-artifact@v4
         with:
-          name: TRPO-Lab3-ConsoleApp
-          path: ./publish
+          name: TRPO-Lab3-Application
+          path: ./publish/
