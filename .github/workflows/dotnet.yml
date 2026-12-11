@@ -1,0 +1,39 @@
+
+name: .NET CI
+
+on:
+  push:
+    branches: [ "main" ]
+  pull_request:
+    branches: [ "main" ]
+
+jobs:
+  build-test-publish:
+    runs-on: ubuntu-latest
+
+    steps:
+      - name: Checkout
+        uses: actions/checkout@v4
+
+      - name: Setup .NET
+        uses: actions/setup-dotnet@v4
+        with:
+          dotnet-version: '8.0.x'
+
+      - name: Restore
+        run: dotnet restore
+
+      - name: Build
+        run: dotnet build --configuration Release --no-restore
+
+      - name: Test
+        run: dotnet test --configuration Release --no-build
+
+      - name: Publish console app
+        run: dotnet publish TRPO-Lab3.ConsoleApp/TRPO-Lab3.ConsoleApp.csproj -c Release -o ./publish
+
+      - name: Upload published application
+        uses: actions/upload-artifact@v4
+        with:
+          name: TRPO-Lab3-ConsoleApp
+          path: ./publish
