@@ -2,7 +2,9 @@
 using System;
 using System.ComponentModel;
 using System.Globalization;
+using System.Windows;
 using TRPO_Lab3.Lib;
+using System.Windows;
 
 namespace TRPO_Lab3.Wpf.ViewModels
 {
