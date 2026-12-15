@@ -1,39 +1,55 @@
+# This workflow will build a .NET project
+# For more information see: https://docs.github.com/en/actions/automating-builds-and-tests/building-and-testing-net
 
-name: TRPO-Lab3 CI
+
+
+name: .NET
+
+
 
 on:
+
   push:
-    branches: [ "main" ]
+
+    branches: [ "master" ]
+
   pull_request:
-    branches: [ "main" ]
+
+    branches: [ "master" ]
+
+
 
 jobs:
-  build-and-test:
+
+  build:
+
+
+
     runs-on: ubuntu-latest
 
+
+
     steps:
-      - name: Получение исходного кода
-        uses: actions/checkout@v4
 
-      - name: Установка .NET
-        uses: actions/setup-dotnet@v4
-        with:
-          dotnet-version: '8.0.x'
+    - uses: actions/checkout@v4
 
-      - name: Восстановление зависимостей
-        run: dotnet restore
+    - name: Setup .NET
 
-      - name: Сборка решения
-        run: dotnet build --configuration Release --no-restore
+      uses: actions/setup-dotnet@v4
 
-      - name: Запуск NUnit тестов
-        run: dotnet test TRPO-Lab3.Tests/TRPO-Lab3.Tests.csproj --configuration Release --no-build
+      with:
 
-      - name: Публикация приложения
-        run: dotnet publish TRPO-Lab3.ConsoleApp/TRPO-Lab3.ConsoleApp.csproj --configuration Release --no-restore --output ./publish
+        dotnet-version: 8.0.x
 
-      - name: Сохранение опубликованного приложения
-        uses: actions/upload-artifact@v4
-        with:
-          name: TRPO-Lab3-Application
-          path: ./publish/
+    - name: Restore dependencies
+
+      run: dotnet restore
+
+    - name: Build
+
+      run: dotnet build --no-restore
+
+    - name: Test
+
+      run: dotnet test --no-build --verbosity normal
+
