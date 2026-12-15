@@ -1,0 +1,157 @@
+﻿@model TRPO_Lab3.Mvc.Models.CylinderViewModel
+
+@{
+    ViewData["Title"] = "Расчёт площади цилиндра";
+}
+
+<div class="container mt-4">
+    <h1 class="text-center mb-4">
+        Расчёт площади поверхности цилиндра
+    </h1>
+
+    <div class="row">
+        <div class="col-md-6">
+            <div class="card p-4 shadow-sm">
+                <h4>Параметры цилиндра</h4>
+
+                <form asp-controller="Cylinder"
+                      asp-action="Index"
+                      method="post">
+
+                    <div asp-validation-summary="All"
+                         class="text-danger mb-3"></div>
+
+                    <div class="mb-3">
+                        <label asp-for="Radius"
+                               class="form-label">
+                            Радиус основания (r)
+                        </label>
+
+                        <input asp-for="Radius"
+                               class="form-control"
+                               type="number"
+                               step="any"
+                               min="0.000001" />
+
+                        <span asp-validation-for="Radius"
+                              class="text-danger"></span>
+                    </div>
+
+                    <div class="mb-3">
+                        <label asp-for="Height"
+                               class="form-label">
+                            Высота цилиндра (h)
+                        </label>
+
+                        <input asp-for="Height"
+                               class="form-control"
+                               type="number"
+                               step="any"
+                               min="0.000001" />
+
+                        <span asp-validation-for="Height"
+                              class="text-danger"></span>
+                    </div>
+
+                    <button type="submit"
+                            class="btn btn-primary w-100">
+                        Рассчитать
+                    </button>
+                </form>
+
+                <hr />
+
+                <h5>Формула расчёта:</h5>
+                <h3 class="text-primary">
+                    S = 2πr(r + h)
+                </h3>
+
+                @if (Model.Result.HasValue)
+                {
+                    <div class="alert alert-success mt-3">
+                        <h5>Результат:</h5>
+                        <h3>
+                            @Model.Result.Value.ToString("F2")
+                            кв. ед.
+                        </h3>
+                    </div>
+                }
+
+                @if (!string.IsNullOrEmpty(Model.ErrorMessage))
+                {
+                    <div class="alert alert-danger mt-3">
+                        @Model.ErrorMessage
+                    </div>
+                }
+            </div>
+        </div>
+
+        <div class="col-md-6">
+            <div class="card p-4 shadow-sm">
+                <h4 class="text-center">
+                    Геометрическая схема
+                </h4>
+
+                <div class="text-center">
+                    <svg viewBox="0 0 300 280"
+                         width="100%"
+                         style="max-width: 350px">
+
+                        <ellipse cx="140" cy="55"
+                                 rx="85" ry="28"
+                                 fill="#dceafa"
+                                 stroke="#2463a6"
+                                 stroke-width="3" />
+
+                        <path d="M55 55 V205"
+                              stroke="#2463a6"
+                              stroke-width="3"
+                              fill="none" />
+
+                        <path d="M225 55 V205"
+                              stroke="#2463a6"
+                              stroke-width="3"
+                              fill="none" />
+
+                        <path d="M55 205 A85 28 0 0 0 225 205"
+                              fill="none"
+                              stroke="#2463a6"
+                              stroke-width="3" />
+
+                        <path d="M55 205 A85 28 0 0 1 225 205"
+                              fill="none"
+                              stroke="#2463a6"
+                              stroke-width="2"
+                              stroke-dasharray="5,4" />
+
+                        <line x1="140" y1="55"
+                              x2="225" y2="55"
+                              stroke="#c0392b"
+                              stroke-width="2" />
+
+                        <text x="170" y="45"
+                              fill="#c0392b"
+                              font-size="18">r</text>
+
+                        <line x1="245" y1="55"
+                              x2="245" y2="205"
+                              stroke="#c0392b"
+                              stroke-width="2" />
+
+                        <text x="255" y="135"
+                              fill="#c0392b"
+                              font-size="18">h</text>
+                    </svg>
+                </div>
+
+                <p class="text-center">
+                    r — радиус основания
+                </p>
+
+                <p class="text-center">
+                    h — высота цилиндра
+                </p>
+            </div>
+        </div>
+    </div>
+</div>
